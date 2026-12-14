@@ -1,0 +1,205 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .delete-wrapper {
+        max-width: 550px;
+        margin: 45px auto;
+    }
+
+    .delete-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 8px 35px rgba(32, 36, 58, .05);
+    }
+
+    /* Delete Icon */
+
+    .delete-icon {
+        width: 85px;
+        height: 85px;
+        margin: 0 auto 25px;
+        background: #fff1f2;
+        color: #e11d48;
+        border-radius: 24px;
+        display: grid;
+        place-items: center;
+        font-size: 36px;
+    }
+
+    .delete-title {
+        font-size: 27px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 15px;
+    }
+
+    .delete-description {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.9;
+        margin-bottom: 20px;
+    }
+
+    /* Task Name */
+
+    .task-preview {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #f7f8fc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 22px;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text);
+        overflow-wrap: anywhere;
+    }
+
+    .task-preview i {
+        color: var(--primary);
+        font-size: 22px;
+        flex-shrink: 0;
+    }
+
+    .delete-warning {
+        color: #be123c;
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    /* Actions */
+
+    .delete-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        border-top: 1px solid var(--border);
+        padding-top: 25px;
+    }
+
+    .confirm-btn,
+    .cancel-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 13px 20px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all .25s ease;
+    }
+
+    .confirm-btn {
+        background: #e11d48;
+        color: white;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(225, 29, 72, .15);
+    }
+
+    .confirm-btn:hover {
+        background: #be123c;
+        transform: translateY(-2px);
+    }
+
+    .cancel-btn {
+        background: #f7f8fc;
+        color: var(--muted);
+        border: 1px solid var(--border);
+    }
+
+    .cancel-btn:hover {
+        background: var(--primary-light);
+        color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 576px) {
+        .delete-wrapper {
+            margin: 15px auto;
+        }
+
+        .delete-card {
+            padding: 25px;
+        }
+
+        .delete-title {
+            font-size: 23px;
+        }
+
+        .delete-actions {
+            flex-direction: column;
+        }
+
+        .confirm-btn,
+        .cancel-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="delete-wrapper">
+
+    <div class="delete-card">
+
+        <div class="delete-icon">
+            <i class="bi bi-trash3"></i>
+        </div>
+
+        <h1 class="delete-title">حذف مهمة</h1>
+
+        <p class="delete-description">
+            هل أنت متأكد من رغبتك في حذف هذه المهمة؟
+        </p>
+
+        <div class="task-preview">
+            <i class="bi bi-clipboard-check"></i>
+            <span>{{ object.title }}</span>
+        </div>
+
+        <p class="delete-warning">
+            <i class="bi bi-exclamation-circle"></i>
+            لا يمكن التراجع عن عملية الحذف.
+        </p>
+
+        <form method="post"
+              action="{% url 'delete_task' object.id %}">
+
+            {% csrf_token %}
+
+            <div class="delete-actions">
+
+                <button type="submit" class="confirm-btn">
+                    <i class="bi bi-trash3"></i>
+                    تأكيد الحذف
+                </button>
+
+                <a href="{% url 'lists' %}" class="cancel-btn">
+                    <i class="bi bi-x-lg"></i>
+                    إلغاء
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

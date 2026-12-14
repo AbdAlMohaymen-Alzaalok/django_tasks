@@ -1,0 +1,220 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .create-wrapper {
+        max-width: 750px;
+        margin: 15px auto;
+    }
+
+    /* Page Header */
+
+    .create-header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .create-icon {
+        width: 65px;
+        height: 65px;
+        flex-shrink: 0;
+        background: var(--primary-light);
+        color: var(--primary);
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+    }
+
+    .create-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 6px;
+    }
+
+    .create-description {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0;
+    }
+
+    /* Form Card */
+
+    .form-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 8px 30px rgba(32, 36, 58, .04);
+    }
+
+    .form-card form > div {
+        margin-bottom: 24px;
+    }
+
+    .form-card label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+    }
+
+    .form-card input,
+    .form-card textarea,
+    .form-card select {
+        width: 100%;
+        background-color: #f9fafc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px 16px;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+        transition: all .2s ease;
+    }
+
+    .form-card input:focus,
+    .form-card textarea:focus,
+    .form-card select:focus {
+        background-color: white;
+        border-color: var(--primary);
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(115, 87, 232, .1);
+    }
+
+    .form-card textarea {
+        min-height: 140px;
+        resize: vertical;
+    }
+
+    /* Validation Errors */
+
+    .errorlist {
+        list-style: none;
+        padding: 12px 15px;
+        margin-bottom: 12px;
+        background: #fff1f2;
+        color: #e11d48;
+        border-radius: 10px;
+        font-size: 13px;
+    }
+
+    .helptext {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 7px;
+    }
+
+    /* Submit Button */
+
+    .form-actions {
+        border-top: 1px solid var(--border);
+        padding-top: 25px;
+        margin-top: 30px;
+    }
+
+    .submit-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 13px 30px;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 5px 15px rgba(115, 87, 232, .2);
+        transition: all .25s ease;
+        cursor: pointer;
+    }
+
+    .submit-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(115, 87, 232, .25);
+    }
+
+    .submit-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 576px) {
+        .create-wrapper {
+            margin: 0 auto;
+        }
+
+        .form-card {
+            padding: 22px;
+        }
+
+        .create-title {
+            font-size: 23px;
+        }
+
+        .create-icon {
+            width: 52px;
+            height: 52px;
+            font-size: 24px;
+        }
+
+        .submit-btn {
+            width: 100%;
+        }
+    }
+</style>
+
+
+<div class="create-wrapper">
+
+    <!-- Page Header -->
+
+    <div class="create-header">
+
+        <div class="create-icon">
+            <i class="bi bi-clipboard-plus"></i>
+        </div>
+
+        <div>
+            <h1 class="create-title">الملف الشخصي</h1>
+        </div>
+
+    </div>
+
+
+    <!-- Form -->
+
+    <div class="form-card">
+
+        <form method="post" action="{% url 'profile' %}">
+
+            {% csrf_token %}
+
+            {{ form }}
+
+            <div class="form-actions">
+
+                <button type="submit" class="submit-btn">
+                    <i class="bi bi-plus-circle"></i>
+                    حفظ
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
